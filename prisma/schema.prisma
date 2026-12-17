@@ -1,0 +1,90 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Models are below:
+
+model User {
+  id        Int        @id @default(autoincrement())
+  email     String     @unique
+  username  String
+  role      String
+  name      String
+  password  String
+  createdAt DateTime   @default(now())
+  purchases Purchase[]
+
+  sessions Session[]
+}
+
+model Approval {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  username  String
+  role      String
+  name      String
+  password  String
+  createdAt DateTime @default(now())
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  tokenHash String   @unique
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Product {
+  pid           Int            @id @default(autoincrement())
+  name          String
+  description   String
+  brand         String
+  price         Float
+  quantity      Int
+  imageUrl      String
+  length        Int
+  width         Int
+  height        Int
+  unit          String
+  availability  String
+  shipping_info String
+  warranty_info String
+  category      String
+  createdAt     DateTime       @default(now())
+  purchaseItems PurchaseItem[]
+}
+
+model Purchase {
+  id       Int            @id @default(autoincrement())
+  userId   Int
+  user     User           @relation(fields: [userId], references: [id])
+  products PurchaseItem[]
+}
+
+model PurchaseItem {
+  id              Int      @id @default(autoincrement())
+  purchaseId      Int
+  purchasedItemId Int
+  purchasedDate   DateTime @default(now())
+
+  purchase Purchase @relation(fields: [purchaseId], references: [id])
+  product  Product  @relation(fields: [purchasedItemId], references: [pid])
+
+  @@index([purchaseId])
+  @@index([purchasedItemId])
+}

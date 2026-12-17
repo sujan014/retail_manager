@@ -1,8 +1,19 @@
+import { prisma } from '#/db';
 import type { CreateProductInput } from '#/lib/types/product.type';
-import { db } from '#/prisma/db';
 
 export async function getAllProducts() {
-  const products = await db.orm.public.Product.all();
+  const products = await prisma.product.findMany();
+  return products;
+}
+
+export async function getProductsByPage(
+  skip: number = 10,
+  pageSize: number = 10,
+) {
+  const products = await prisma.product.findMany({
+    skip,
+    take: pageSize,
+  });
   return products;
 }
 
@@ -21,6 +32,11 @@ export async function createProduct(data: CreateProductInput) {
     availability: data.stock.availability,
     shipping_info: data.stock.shipping_info,
     warranty_info: data.stock.warranty_info,
+    category: data.category,
   };
-  return await db.orm.public.Product.create(productSchema);
+
+  const newProd = await prisma.product.create({
+    data: productSchema,
+  });
+  return newProd;
 }

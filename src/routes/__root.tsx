@@ -3,6 +3,9 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import { TanStackDevtools } from '@tanstack/react-devtools';
 
 import appCss from '../styles.css?url';
+import { Toaster } from '#/components/ui/sonner';
+import { NotFoundComponent } from '#/components/pages/not_found';
+import { Error_Component } from '#/components/pages/error_page';
 
 export const Route = createRootRoute({
   head: () => ({
@@ -26,8 +29,8 @@ export const Route = createRootRoute({
     ],
   }),
   shellComponent: RootDocument,
-  notFoundComponent: () => <h1>Page Not Found</h1>,
-  errorComponent: () => <h1>Error Component</h1>,
+  notFoundComponent: NotFoundComponent,
+  errorComponent: Error_Component,
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
@@ -38,6 +41,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {children}
+        <Toaster position="top-right" richColors />
         <TanStackDevtools
           config={{
             position: 'bottom-right',

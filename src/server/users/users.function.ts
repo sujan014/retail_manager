@@ -3,6 +3,7 @@
 import { createServerFn } from '@tanstack/react-start';
 import { createUser, getUsers } from './users.server';
 import type { CreateUserInput, UserType } from '#/lib/types/user.type';
+import { authMiddleware } from '#/middlewares/authMiddleware';
 
 export const getUsersFn = createServerFn({
   method: 'GET',
@@ -27,4 +28,12 @@ export const createUserFn = createServerFn({ method: 'POST' })
         success: false,
       };
     }
+  });
+
+export const getUserProfileFn = createServerFn({ method: 'GET' })
+  .middleware([authMiddleware])
+  .handler(async ({ context }) => {
+    return {
+      user: context.user,
+    };
   });

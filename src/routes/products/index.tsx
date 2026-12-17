@@ -34,6 +34,7 @@ function RouteAllProductsComponent() {
     availability: '',
     shipping_info: '',
     warranty_info: '',
+    category: '',
   });
 
   const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
@@ -59,8 +60,11 @@ function RouteAllProductsComponent() {
         shipping_info: formData.get('shipping_info') as string,
         warranty_info: formData.get('warranty_info') as string,
       },
+      category: formData.get('category') as string,
     };
-    //console.log('Product Data');console.log(productData);
+    console.log('Product Data');
+    console.log(productData);
+
     const zodValidate = ProductSchema.safeParse(productData);
     let errFlag = false;
     let errMsgs: any = {
@@ -79,6 +83,7 @@ function RouteAllProductsComponent() {
       availability: '',
       shipping_info: '',
       warranty_info: '',
+      category: '',
     };
     if (!zodValidate.success) {
       errFlag = true;
@@ -99,7 +104,7 @@ function RouteAllProductsComponent() {
         event.target.reset();
       }
     } catch (validationErr: any) {
-      //console.log('Errors: ', validationErr);
+      console.log('Errors: ', validationErr);
     }
   };
 
@@ -108,7 +113,9 @@ function RouteAllProductsComponent() {
       Products page
       <div className="border-gray-500 border">
         {productsList.map((prod) => (
-          <div>{prod.name}</div>
+          <div>
+            {prod.pid} -{} {prod.name}
+          </div>
         ))}
       </div>
       <form
@@ -292,6 +299,20 @@ function RouteAllProductsComponent() {
           />
         </div>
         {valErrors.warranty_info && <p>{valErrors.warranty_info}</p>}
+        <div className="w-[90vw] my-2 md:w-[300px] flex">
+          <label htmlFor="category" className="w-1/3">
+            Product category
+          </label>
+          <input
+            className="w-2/3 border p-1 rounded-md bg-gray-950"
+            type="string"
+            id="category"
+            name="category"
+            placeholder="Product category"
+            required
+          />
+        </div>
+        {valErrors.category && <p>{valErrors.category}</p>}
         <button
           type="submit"
           className="relative w-50 h-10 bg-[#43a8c8] text-white rounded-full flex justify-center items-center cursor-pointer"

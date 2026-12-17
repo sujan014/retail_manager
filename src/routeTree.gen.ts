@@ -10,12 +10,46 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticateRouteRouteImport } from './routes/_authenticate/route'
+import { Route as AuthenticateAdminRouteRouteImport } from './routes/_authenticate/admin/route'
+import { Route as AuthenticateNewProductRouteImport } from './routes/_authenticate/newProduct'
+import { Route as BuyIndexRouteImport } from './routes/buy/index'
+import { Route as LoginIndexRouteImport } from './routes/login/index'
 import { Route as ProductsIndexRouteImport } from './routes/products/index'
-import { Route as UsersIndexRouteImport } from './routes/users/index'
+import { Route as Register_storeIndexRouteImport } from './routes/register_store/index'
+import { Route as UserlistIndexRouteImport } from './routes/userlist/index'
+import { Route as AuthenticateAdminIndexRouteImport } from './routes/_authenticate/admin/index'
+import { Route as AuthenticateAdminApprovalsRouteImport } from './routes/_authenticate/admin/approvals'
+import { Route as AuthenticateProfileIndexRouteImport } from './routes/_authenticate/profile/index'
+import { Route as AuthenticateShopIndexRouteImport } from './routes/_authenticate/shop/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticateRouteRoute = AuthenticateRouteRouteImport.update({
+  id: '/_authenticate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticateAdminRouteRoute = AuthenticateAdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticateRouteRoute,
+} as any)
+const AuthenticateNewProductRoute = AuthenticateNewProductRouteImport.update({
+  id: '/newProduct',
+  path: '/newProduct',
+  getParentRoute: () => AuthenticateRouteRoute,
+} as any)
+const BuyIndexRoute = BuyIndexRouteImport.update({
+  id: '/buy/',
+  path: '/buy/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginIndexRoute = LoginIndexRouteImport.update({
+  id: '/login/',
+  path: '/login/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsIndexRoute = ProductsIndexRouteImport.update({
@@ -23,40 +57,135 @@ const ProductsIndexRoute = ProductsIndexRouteImport.update({
   path: '/products/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UsersIndexRoute = UsersIndexRouteImport.update({
-  id: '/users/',
-  path: '/users/',
+const Register_storeIndexRoute = Register_storeIndexRouteImport.update({
+  id: '/register_store/',
+  path: '/register_store/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const UserlistIndexRoute = UserlistIndexRouteImport.update({
+  id: '/userlist/',
+  path: '/userlist/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticateAdminIndexRoute = AuthenticateAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticateAdminRouteRoute,
+} as any)
+const AuthenticateAdminApprovalsRoute =
+  AuthenticateAdminApprovalsRouteImport.update({
+    id: '/approvals',
+    path: '/approvals',
+    getParentRoute: () => AuthenticateAdminRouteRoute,
+  } as any)
+const AuthenticateProfileIndexRoute =
+  AuthenticateProfileIndexRouteImport.update({
+    id: '/profile/',
+    path: '/profile/',
+    getParentRoute: () => AuthenticateRouteRoute,
+  } as any)
+const AuthenticateShopIndexRoute = AuthenticateShopIndexRouteImport.update({
+  id: '/shop/',
+  path: '/shop/',
+  getParentRoute: () => AuthenticateRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AuthenticateAdminRouteRouteWithChildren
+  '/newProduct': typeof AuthenticateNewProductRoute
+  '/buy/': typeof BuyIndexRoute
+  '/login/': typeof LoginIndexRoute
   '/products/': typeof ProductsIndexRoute
-  '/users/': typeof UsersIndexRoute
+  '/register_store/': typeof Register_storeIndexRoute
+  '/userlist/': typeof UserlistIndexRoute
+  '/admin/approvals': typeof AuthenticateAdminApprovalsRoute
+  '/admin/': typeof AuthenticateAdminIndexRoute
+  '/profile/': typeof AuthenticateProfileIndexRoute
+  '/shop/': typeof AuthenticateShopIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/newProduct': typeof AuthenticateNewProductRoute
+  '/buy': typeof BuyIndexRoute
+  '/login': typeof LoginIndexRoute
   '/products': typeof ProductsIndexRoute
-  '/users': typeof UsersIndexRoute
+  '/register_store': typeof Register_storeIndexRoute
+  '/userlist': typeof UserlistIndexRoute
+  '/admin/approvals': typeof AuthenticateAdminApprovalsRoute
+  '/admin': typeof AuthenticateAdminIndexRoute
+  '/profile': typeof AuthenticateProfileIndexRoute
+  '/shop': typeof AuthenticateShopIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticate': typeof AuthenticateRouteRouteWithChildren
+  '/_authenticate/admin': typeof AuthenticateAdminRouteRouteWithChildren
+  '/_authenticate/newProduct': typeof AuthenticateNewProductRoute
+  '/buy/': typeof BuyIndexRoute
+  '/login/': typeof LoginIndexRoute
   '/products/': typeof ProductsIndexRoute
-  '/users/': typeof UsersIndexRoute
+  '/register_store/': typeof Register_storeIndexRoute
+  '/userlist/': typeof UserlistIndexRoute
+  '/_authenticate/admin/approvals': typeof AuthenticateAdminApprovalsRoute
+  '/_authenticate/admin/': typeof AuthenticateAdminIndexRoute
+  '/_authenticate/profile/': typeof AuthenticateProfileIndexRoute
+  '/_authenticate/shop/': typeof AuthenticateShopIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/products/' | '/users/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/newProduct'
+    | '/buy/'
+    | '/login/'
+    | '/products/'
+    | '/register_store/'
+    | '/userlist/'
+    | '/admin/approvals'
+    | '/admin/'
+    | '/profile/'
+    | '/shop/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/products' | '/users'
-  id: '__root__' | '/' | '/products/' | '/users/'
+  to:
+    | '/'
+    | '/newProduct'
+    | '/buy'
+    | '/login'
+    | '/products'
+    | '/register_store'
+    | '/userlist'
+    | '/admin/approvals'
+    | '/admin'
+    | '/profile'
+    | '/shop'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticate'
+    | '/_authenticate/admin'
+    | '/_authenticate/newProduct'
+    | '/buy/'
+    | '/login/'
+    | '/products/'
+    | '/register_store/'
+    | '/userlist/'
+    | '/_authenticate/admin/approvals'
+    | '/_authenticate/admin/'
+    | '/_authenticate/profile/'
+    | '/_authenticate/shop/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticateRouteRoute: typeof AuthenticateRouteRouteWithChildren
+  BuyIndexRoute: typeof BuyIndexRoute
+  LoginIndexRoute: typeof LoginIndexRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
-  UsersIndexRoute: typeof UsersIndexRoute
+  Register_storeIndexRoute: typeof Register_storeIndexRoute
+  UserlistIndexRoute: typeof UserlistIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -68,6 +197,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticate': {
+      id: '/_authenticate'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticateRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticate/admin': {
+      id: '/_authenticate/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticateAdminRouteRouteImport
+      parentRoute: typeof AuthenticateRouteRoute
+    }
+    '/_authenticate/newProduct': {
+      id: '/_authenticate/newProduct'
+      path: '/newProduct'
+      fullPath: '/newProduct'
+      preLoaderRoute: typeof AuthenticateNewProductRouteImport
+      parentRoute: typeof AuthenticateRouteRoute
+    }
+    '/buy/': {
+      id: '/buy/'
+      path: '/buy'
+      fullPath: '/buy/'
+      preLoaderRoute: typeof BuyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login/': {
+      id: '/login/'
+      path: '/login'
+      fullPath: '/login/'
+      preLoaderRoute: typeof LoginIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/': {
       id: '/products/'
       path: '/products'
@@ -75,20 +239,92 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/users/': {
-      id: '/users/'
-      path: '/users'
-      fullPath: '/users/'
-      preLoaderRoute: typeof UsersIndexRouteImport
+    '/register_store/': {
+      id: '/register_store/'
+      path: '/register_store'
+      fullPath: '/register_store/'
+      preLoaderRoute: typeof Register_storeIndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/userlist/': {
+      id: '/userlist/'
+      path: '/userlist'
+      fullPath: '/userlist/'
+      preLoaderRoute: typeof UserlistIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticate/admin/': {
+      id: '/_authenticate/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticateAdminIndexRouteImport
+      parentRoute: typeof AuthenticateAdminRouteRoute
+    }
+    '/_authenticate/admin/approvals': {
+      id: '/_authenticate/admin/approvals'
+      path: '/approvals'
+      fullPath: '/admin/approvals'
+      preLoaderRoute: typeof AuthenticateAdminApprovalsRouteImport
+      parentRoute: typeof AuthenticateAdminRouteRoute
+    }
+    '/_authenticate/profile/': {
+      id: '/_authenticate/profile/'
+      path: '/profile'
+      fullPath: '/profile/'
+      preLoaderRoute: typeof AuthenticateProfileIndexRouteImport
+      parentRoute: typeof AuthenticateRouteRoute
+    }
+    '/_authenticate/shop/': {
+      id: '/_authenticate/shop/'
+      path: '/shop'
+      fullPath: '/shop/'
+      preLoaderRoute: typeof AuthenticateShopIndexRouteImport
+      parentRoute: typeof AuthenticateRouteRoute
     }
   }
 }
 
+interface AuthenticateAdminRouteRouteChildren {
+  AuthenticateAdminApprovalsRoute: typeof AuthenticateAdminApprovalsRoute
+  AuthenticateAdminIndexRoute: typeof AuthenticateAdminIndexRoute
+}
+
+const AuthenticateAdminRouteRouteChildren: AuthenticateAdminRouteRouteChildren =
+  {
+    AuthenticateAdminApprovalsRoute: AuthenticateAdminApprovalsRoute,
+    AuthenticateAdminIndexRoute: AuthenticateAdminIndexRoute,
+  }
+
+const AuthenticateAdminRouteRouteWithChildren =
+  AuthenticateAdminRouteRoute._addFileChildren(
+    AuthenticateAdminRouteRouteChildren,
+  )
+
+interface AuthenticateRouteRouteChildren {
+  AuthenticateAdminRouteRoute: typeof AuthenticateAdminRouteRouteWithChildren
+  AuthenticateNewProductRoute: typeof AuthenticateNewProductRoute
+  AuthenticateProfileIndexRoute: typeof AuthenticateProfileIndexRoute
+  AuthenticateShopIndexRoute: typeof AuthenticateShopIndexRoute
+}
+
+const AuthenticateRouteRouteChildren: AuthenticateRouteRouteChildren = {
+  AuthenticateAdminRouteRoute: AuthenticateAdminRouteRouteWithChildren,
+  AuthenticateNewProductRoute: AuthenticateNewProductRoute,
+  AuthenticateProfileIndexRoute: AuthenticateProfileIndexRoute,
+  AuthenticateShopIndexRoute: AuthenticateShopIndexRoute,
+}
+
+const AuthenticateRouteRouteWithChildren =
+  AuthenticateRouteRoute._addFileChildren(AuthenticateRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticateRouteRoute: AuthenticateRouteRouteWithChildren,
+  BuyIndexRoute: BuyIndexRoute,
+  LoginIndexRoute: LoginIndexRoute,
   ProductsIndexRoute: ProductsIndexRoute,
-  UsersIndexRoute: UsersIndexRoute,
+  Register_storeIndexRoute: Register_storeIndexRoute,
+  UserlistIndexRoute: UserlistIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

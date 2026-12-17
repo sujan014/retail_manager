@@ -20,6 +20,10 @@ dist/
 .devin/
 .windsurf/
 
+# AI Agent Skills lockfile
+skills-lock.json
+AGENTS.md
+
 /generated/prisma
 
 /src/generated/prisma

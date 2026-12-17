@@ -1,3 +1,5 @@
+import type { PurchaseItemType } from './purchaseItem.type';
+
 export interface CreateProductInput {
   name: string;
   description: string;
@@ -16,10 +18,11 @@ export interface CreateProductInput {
     shipping_info: string;
     warranty_info: string;
   };
+  category: string;
 }
 
 export interface ProductType extends CreateProductInput {
   pid: number;
   createdAt: string;
-  //updatedAt: string;
+  purchaseItems: PurchaseItemType[];
 }
